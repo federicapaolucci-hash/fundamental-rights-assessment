@@ -26,8 +26,13 @@ reference. The research framework can be used beyond the statutory scope of an i
 
 1. Describe the system, its actual use, the people affected and the organisation’s responsibilities.
 2. Explain which legal requirements apply. The provider risk management module and deployer FRIA have separate scopes.
-3. Assess harm, involve affected people where relevant, and examine safeguards and legal constraints.
-4. Address findings in the action plan, verify the evidence, and record the organisation’s reasoned decision.
+3. Gather the evidence: stakeholder input, the harms the use may cause and their intensity, the legal and
+   procedural checks.
+4. Assess the fundamental rights. Decide which rights are at stake; for each one, ask whether the interference
+   is justified under Article 52(1) of the Charter: legality, aim and suitability, whether the right admits
+   limitation or its essence is affected, necessity, guarantees and remedies, and the balancing in the strict sense.
+   Then look at the rights together, plan the action, and refer stop conditions to legal review.
+5. Read the findings right by right, and record the organisation’s reasoned decision.
 
 **Law and DIGCON method**
 
@@ -68,18 +73,25 @@ The tool’s outcome is a recommendation. The organisation records its governanc
 # The four steps of 00_MAPPA_FLUSSO: common core, add-ons opened after scoping, transversal modules, convergence.
 STEP_CORE = "Step 1 — Assessment framework"
 STEP_ADDONS = "Step 2 — Regulatory requirements"
-STEP_ANALYSIS = "Step 3 — Rights assessment"
-STEP_OUTCOME = "Step 4 — Findings and decision"
+STEP_ANALYSIS = "Step 3 — Evidence on harms"
+STEP_RIGHTS = "Step 4 — Fundamental rights"
+STEP_OUTCOME = "Step 5 — Findings and decision"
 STEP_TEXT = {
     STEP_CORE: "Common to providers and deployers: the assessment scope, then WHAT → HOW → WHY. "
                "No later step replaces these questions.",
     STEP_ADDONS: "The AI Act requirements that apply once the scope is set: Article 9 for providers, Article 27 (FRIA) "
                  "for deployers within its scope. A joint role requires a separate check of each obligation. These modules "
                  "do not cover every potentially applicable legal requirement.",
-    STEP_ANALYSIS: "Built on steps 1 and 2: stakeholder involvement, fundamental rights risks, legal and procedural "
-                   "review, safeguards and mitigation, legal constraints and stop conditions.",
-    STEP_OUTCOME: "The recommended outcome (O1–O5) follows from everything above. It is a recommendation of the tool: "
-                  "the final decision belongs to the organisation and is recorded in 4.2.",
+    STEP_ANALYSIS: "The evidence the rights assessment relies on: what affected people and stakeholders say, which "
+                   "harms the use may cause and how intense they are, and the workbook's legal and procedural checks. "
+                   "Step 4 weighs this evidence right by right.",
+    STEP_RIGHTS: "The question of this assessment: which fundamental rights does the use engage, and is each "
+                 "interference justified under Article 52(1) of the Charter? First the rights at stake, then for each "
+                 "one the argument — legality, aim and suitability, the threshold, necessity, guarantees and the "
+                 "balancing — then the rights taken together, the action plan and the stop conditions.",
+    STEP_OUTCOME: "The findings show whether the assessment is complete and the position for each right. They are the "
+                  "tool's reading of your determinations: the final decision belongs to the organisation and is "
+                  "recorded in 5.2.",
 }
 
 PHASE_TITLES = {
@@ -105,23 +117,36 @@ OUTCOME_TEXT = {
     Outcome.O2: "Only explicit pilot, deployment or continuous conditions remain. Proceed subject to those conditions.",
     Outcome.O3: "At least one required remediation is still open, failed or not verified. Revise before proceeding.",
     Outcome.O4: "Material information needed for a required conclusion is missing or unknown. Complete the assessment.",
-    Outcome.O5: "At least one stop condition (HS01–HS09) is fully established and confirmed by legal review. A mitigation plan cannot override it.",
+    Outcome.O5: "At least one stop condition (HS01–HS10) is fully established and confirmed by legal review. A mitigation plan cannot override it.",
 }
 RECOMMENDATION_NOTE = (
-    "This is the tool's recommendation, not a decision: the final decision belongs to the organisation "
-    "and is recorded in 4.2 Governance decision."
+    "This is the tool's reading of your determinations, not a decision: the final decision belongs to the "
+    "organisation and is recorded in 5.2 Governance decision."
 )
+POSITION_TEXT = {
+    "CLEAR": "Every engaged right has a complete argument, and no step found an unjustified interference. This is the "
+             "assessors' finding on the record; the tool does not call the use proportionate.",
+    "CONDITIONS": "The argument supports the use while stated measures stay in place during use.",
+    "INCOMPLETE": "Steps are missing, cannot yet be determined, or are out of date. Complete them before relying on a position.",
+    "STOP_EXCLUDED": "A legal review excluded a stop condition; the step that raised it must be revised and the argument continued.",
+    "REVISION": "At least one step requires the use to change. Plan the action, verify it, and record new determinations.",
+    "STOP_PENDING": "A stop condition is raised and awaits the legal review. No balancing or action plan can replace it.",
+    "STOP_CONFIRMED": "A stop condition is confirmed by legal review. The use cannot proceed as designed; a redesign opens a new version.",
+}
 
 
 START_TITLE = "1.0 Assessment workspace"
 ROUTING_TITLE = "2.0 Applicable assessment requirements"
 SEP_TITLE = "3.1 Stakeholder involvement"
-RISKS_TITLE = "3.2 Fundamental rights risks"
-RULES_TITLE = "3.3 Legal and procedural review"
-MITIGATION_TITLE = "3.4 Action plan and mitigation"
-REVIEW_TITLE = "3.5 Legal constraints and stop conditions"
-RESULT_TITLE = "4.1 Assessment findings"
-GOVERNANCE_TITLE = "4.2 Governance decision"
+RISKS_TITLE = "3.2 Harms and risk ratings"
+RULES_TITLE = "3.3 Legal and procedural checks"
+SCREENING_TITLE = "4.1 Rights at stake"
+ARGUMENT_TITLE = "4.2 Is the interference justified?"
+CROSS_TITLE = "4.3 The rights taken together"
+MITIGATION_TITLE = "4.4 Safeguards and action plan"
+REVIEW_TITLE = "4.5 Legal constraints and stop conditions"
+RESULT_TITLE = "5.1 Assessment findings"
+GOVERNANCE_TITLE = "5.2 Governance decision"
 
 # Notes shown under specific questions. Interface guidance only: they change no logic.
 QUESTION_NOTES = {
@@ -157,6 +182,8 @@ HS_ELEMENTS = {
     "HS08": ("Grave harm to rights established", "Mitigations assessed and insufficient",
              "Risk cannot be reduced to an acceptable level"),
     "HS09": ("Vulnerable group identified", "Grave harm specific to the group", "Not mitigable"),
+    "HS10": ("A right admitting no limitation is limited, or the essence of a right is affected",
+             "No redesign leaves the right or its essence intact"),
 }
 
 # Workbook texts shown in the interface: English for the ones the workbook has in Italian (AS-037), reworded
@@ -176,7 +203,7 @@ WORKBOOK_TEXT = {
     ("SEP00", "activation"): "Assess after affected persons/groups and material harm context are identified; "
                              "C55 is evidence, not a precondition.",
     ("RSEL-01", "trigger_text"): "A question, rule or evidence identifies a harm, affected right/area or material "
-                                 "contextual risk that must be represented in the fundamental rights risks (3.2).",
+                                 "contextual risk that must be represented in the harms and risk ratings (3.2).",
 }
 
 
@@ -195,10 +222,13 @@ NAV_LABELS = {
     PHASE_TITLES[Phase.PROVIDER]: "2.1  Provider obligations · Art. 9",
     PHASE_TITLES[Phase.DEPLOYER]: "2.2  Deployer FRIA · Art. 27",
     SEP_TITLE: "3.1  Stakeholder involvement",
-    RISKS_TITLE: "3.2  Fundamental rights risks",
-    RULES_TITLE: "3.3  Legal and procedural review",
-    MITIGATION_TITLE: "3.4  Safeguards and mitigation",
-    REVIEW_TITLE: "3.5  Legal constraints and stop conditions",
-    RESULT_TITLE: "4.1  Assessment findings",
-    GOVERNANCE_TITLE: "4.2  Governance decision",
+    RISKS_TITLE: "3.2  Harms and risk ratings",
+    RULES_TITLE: "3.3  Legal and procedural checks",
+    SCREENING_TITLE: "4.1  Rights at stake",
+    ARGUMENT_TITLE: "4.2  Is the interference justified?",
+    CROSS_TITLE: "4.3  The rights taken together",
+    MITIGATION_TITLE: "4.4  Safeguards and action plan",
+    REVIEW_TITLE: "4.5  Stop conditions",
+    RESULT_TITLE: "5.1  Assessment findings",
+    GOVERNANCE_TITLE: "5.2  Governance decision",
 }
